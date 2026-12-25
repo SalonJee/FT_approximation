@@ -1,0 +1,28 @@
+\chapter{errors}
+
+Here, when trying to approximater the errors, we saw, and came across two kinds of errors actually, \\
+
+\item \textbf{ Truncation error} : The error arised, when we replaced the infinite integral with the finite bounded integral. \\
+
+In equation :
+
+\[
+\hat{f}(\omega) = \int_{-\infty}^{\infty} f(x)e^{-i2\pi\omega x}\,dx
+= \int_{-\frac{A}{2}}^{\frac{A}{2}} f(x)e^{-i2\pi\omega x}\,dx.
+\]
+
+
+\item  \textbf{ Numerical(Discretization ) error }: arised when we approximated the continuous integral ,with the finite sum . \\
+
+In equation:
+
+\[ \hat f(\omega) \approx
+ {A/N}{}
+\sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} f(x_n)e^{-i2\pi\omega x_n}\
+
+\] \\
+
+
+Here, we tend to separate these errors, from one another .\\
+
+\section{Truncation error}

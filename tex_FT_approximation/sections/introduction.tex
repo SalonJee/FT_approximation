@@ -1,0 +1,147 @@
+
+\chapter{Introduction}
+
+We first try to tackle the problem of approximation of the
+Discrete Fourier Transform (DFT) to the Fourier Transform (FT).
+
+We assume that $f$ is a function defined on the interval
+$(-\infty, \infty)$ with other known properties, such as
+smoothness and decay. One of the properties we will use is
+that the function $f$ is absolutely integrable on the real line.
+
+This means that
+\[
+\int_{-\infty}^{\infty} |f(x)| \, dx < \infty.
+\]
+
+Therefore, we can write its Fourier Transform as
+\[
+\hat{f}(\omega) =
+\int_{-\infty}^{\infty}
+f(x) \, e^{-i2\pi \omega x} \, dx,
+\]
+where $-\infty < \omega < \infty$.
+
+Here, the output of the Fourier Transform, $\hat{f}$,
+is defined in the frequency domain, while the input
+function $f$ is defined in the spatial (or time) domain.
+
+We can also express the inverse Fourier Transform as
+\[
+f(x) =
+\int_{-\infty}^{\infty}
+\hat{f}(\omega) \, e^{i2\pi \omega x} \, d\omega.
+\]
+
+Here, we try to see how DFT appears naturally as natural approximation.First, we need a function , to be limited. Which means, here , so for the sake of computation , we choose f(x), such that , f(x)= 0 for |x| > A/2 . \\
+
+The fourier transform of such function is given by,
+
+\[
+\hat{f}(\omega) = \int_{-\infty}^{\infty} f(x)e^{-i2\pi\omega x}\,dx
+= \int_{-\frac{A}{2}}^{\frac{A}{2}} f(x)e^{-i2\pi\omega x}\,dx.
+\tag{2.4}
+\]
+
+And this is the integral we aim to approximate numerically. 
+
+asume , a grid, divided into N subintervals, with N+1 (equally spaced) points,spaced by $\Delta x$ , the interval of integration[-A/2,A/2](inside which the value of f(x) lies.\\
+
+We then assume g(x), and using trpezoidal approximation , 
+leads to the approximation
+\[
+\int_{-\frac{A}{2}}^{\frac{A}{2}} g(x)\,dx \approx \frac{\Delta x}{2}
+\left\{ g\left(-\frac{A}{2}\right)
++ 2 \sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}-1} g(x_n)
++ g\left(\frac{A}{2}\right) \right\}
+\]
+
+
+For now we will add the requirement that $g(-A/2) = g(A/2)$, an assumption, using which we can continue writing 
+\[ =
+ \frac{\Delta x}{2}
+\left\{ 2 g\left(-\frac{A}{2}\right)
++ 2 \sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}-1} g(x_n)
+ \right\}
+\] \\
+
+\[ =
+ \frac{2\Delta x}{2}
+\left\{ g\left(-\frac{A}{2}\right)
++  \sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}-1} g(x_n)
+ \right\}
+\] \\
+
+
+\[ =
+ {\Delta x}{}
+\left\{ g\left(\frac{A}{2}\right)
++  \sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}-1} g(x_n)
+ \right\}
+\] \\
+
+\[
+= \Delta x
+\sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} g(x_n)
+\]
+
+\begin{equation}
+    
+
+\[ \hat f(\omega) \approx
+ {A/N}{}
+\sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} f(x_n)e^{-i2\pi\omega x_n}\
+
+\] \\
+
+\end{equation}
+
+Here, we can choose any value of $\omega$ to approximate $\hat{f}$. But we are going to select only particular values of $\omega$ at which we want to approximate the $\hat{f}$ value, for the purpose of DFT.  and for it ,we need to have the sampled values of $f(x_n)$ , to uniquely calculate the value of $\hat{f}$ , and vice versa. Since N values of f(xn) are used for  this trapezoidal approx, we need N sample values, of $\omega$ .
+\\
+
+We use reciprocity relation to determine which value to use , for answering the question to which value to use for the frequency (w) . \\
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{reciprocity_relations.png}
+    \caption{Reciprocity relation }
+    \label{Reciprocity relation}
+\end{figure}
+
+Here as we see, the two relations, and we also note that we know, $x_n = n\Delta x$ ( which we can see form the temporal grid, and also note that  , $\omega_k = k\Delta$. 
+
+Then , we write for the summation equation , of the trapezoidal approximation ,\\
+
+ \[ \hat{f}(\omega_k)  \approx
+ {A/N}{}
+\sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} f(x_n)e^{-i2\pi\omega_K x_n}\ 
+
+\] 
+
+\[ \approx
+ {A/N}{}
+\sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} f_ne^{-i2\pi nk/N }\ 
+
+\] \\ 
+
+Therefore, our approximations to the Fourier transform $\hat{f}$ at the frequency grid points $\omega_k = k/A$ are given by
+
+\[
+\hat{f}(\omega_k) = \hat{f}\left(\frac{k}{A}\right)
+= \int_{-\frac{A}{2}}^{\frac{A}{2}} f(x)e^{-i2\pi kx/A}\,dx
+\approx \frac{A}{N}\sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} f_n e^{-i2\pi nk/N},
+\]
+
+for $k = -N/2 + 1 : N/2$. The expression on the right above the brace is our chosen definition of the DFT. Given the set of $N$ sample values $f_n$, the DFT consists of the $N$ coefficients
+
+
+    
+
+\[
+F_k = \frac{1}{N}\sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} f_n e^{-i2\pi nk/N}
+
+\]  \\
+
+
+for $k = -N/2 + 1 : N/2$. In addition to identifying the DFT, we can conclude that approximations to the Fourier transform $\hat{f}(\omega_k)$ are given by $\hat{f}(\omega_k) \approx AF_k$. \\
+

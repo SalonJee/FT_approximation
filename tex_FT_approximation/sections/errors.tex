@@ -1,28 +1,50 @@
-\chapter{errors}
+\chapter{Errors and Optimal Sampling}
 
-Here, when trying to approximater the errors, we saw, and came across two kinds of errors actually, \\
-
-\item \textbf{ Truncation error} : The error arised, when we replaced the infinite integral with the finite bounded integral. \\
-
-In equation :
-
+When approximating the continuous Fourier transform $\hat{f}(\omega_k)$ by the DFT sum
 \[
-\hat{f}(\omega) = \int_{-\infty}^{\infty} f(x)e^{-i2\pi\omega x}\,dx
-= \int_{-\frac{A}{2}}^{\frac{A}{2}} f(x)e^{-i2\pi\omega x}\,dx.
+\hat{f}(\omega_k) \approx \Delta x \sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} f(x_n) e^{-i2\pi \omega_k x_n}, \qquad \Delta x = \frac{A}{N}, \quad \omega_k = \frac{k}{A},
 \]
+the total approximation error splits naturally into two distinct components:
 
+\begin{itemize}
+    \item \textbf{Truncation error:} The error arising from replacing the infinite domain $(-\infty, \infty)$ with the finite interval $[-A/2, A/2]$ (or equivalently, truncating the infinite Riemann sum to $n = -N/2 + 1, \dots, N/2$).
+    \item \textbf{Discretization (aliasing) error:} The error arising from approximating the continuous integral on $[-A/2, A/2]$ by a finite sum with step size $\Delta x$.
+\end{itemize}
 
-\item  \textbf{ Numerical(Discretization ) error }: arised when we approximated the continuous integral ,with the finite sum . \\
+Formally, we can separate these two errors by writing
+\begin{align*}
+\hat{f}(\omega_k) - \Delta x \sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} f(x_n)e^{-i2\pi \omega_k x_n}
+&= \underbrace{\left( \hat{f}(\omega_k) - \Delta x \sum_{n=-\infty}^{\infty} f(x_n)e^{-i2\pi \omega_k x_n} \right)}_{\text{Discretization (aliasing) error}} \\
+&\quad + \underbrace{\Delta x \sum_{n \notin [-\frac{N}{2}+1, \frac{N}{2}]} f(x_n)e^{-i2\pi \omega_k x_n}}_{\text{Truncation error}}.
+\end{align*}
 
-In equation:
+\section{Truncation Error and Decay of $f$}
+The truncation error depends directly on how fast $f(x)$ decays as $|x| \to \infty$. If $f$ is supported inside $[-A/2, A/2]$, the truncation error is zero. For functions with unbounded support:
+\begin{itemize}
+    \item If $f$ decays exponentially, $|f(x)| \le C e^{-r|x|}$ ($r > 0$), the truncation error decays exponentially in $A$, on the order of $O(e^{-rA/2})$.
+    \item If $f$ decays polynomially, $|f(x)| \le C (1 + |x|)^{-\alpha}$ ($\alpha > 1$), the truncation error decays polynomially as $O(A^{-(\alpha-1)})$.
+\end{itemize}
 
-\[ \hat f(\omega) \approx
- {A/N}{}
-\sum_{n=-\frac{N}{2}+1}^{\frac{N}{2}} f(x_n)e^{-i2\pi\omega x_n}\
+\section{Discretization Error and Smoothness of $f$}
+By the Poisson summation formula, the discretization error at $\omega_k$ is given by the aliased tails of $\hat{f}$:
+\[
+\Delta x \sum_{n=-\infty}^{\infty} f(x_n)e^{-i2\pi \omega_k x_n} - \hat{f}(\omega_k)
+= \sum_{m \neq 0} \hat{f}\left(\omega_k + \frac{m}{\Delta x}\right).
+\]
+Thus, the discretization error is governed by the decay of $\hat{f}(\omega)$ as $|\omega| \to \infty$, which in turn is determined by the \textbf{smoothness} of $f$:
+\begin{itemize}
+    \item If $f$ is $m$-times differentiable (with integrable derivatives), then $\hat{f}(\omega)$ decays at least as $O(|\omega|^{-m})$, and the discretization error scales as $O((\Delta x)^m)$ (or $O((\Delta x)^{m+1})$ when $f$ has bounded variation, as in $f(x) = e^{-2\pi|x-\delta|}$ which is continuous with a cusp and gives $O((\Delta x)^2)$).
+    \item If $f$ is analytic and decays rapidly (such as a Gaussian), $\hat{f}(\omega)$ decays exponentially or faster, yielding exponential convergence in $1/\Delta x$.
+\end{itemize}
 
-\] \\
+\section{Standard vs. Balanced Choice of $N$, $\Delta x$, and $A$}
+To reach a target accuracy $\varepsilon$ with $N = A / \Delta x$ samples, one must choose $A$ large enough to control truncation error and $\Delta x$ small enough to control discretization error.
 
-
-Here, we tend to separate these errors, from one another .\\
-
-\section{Truncation error}
+\begin{itemize}
+    \item \textbf{Standard choice:} A common rule of thumb sets $A = \sqrt{N}$ and $\Delta x = 1/\sqrt{N}$. While symmetric, this ignores the relative decay rates of $f$ and $\hat{f}$.
+    \item \textbf{Balanced (optimized) choice:} Following Ehler, Gr\"ochenig, and Klotz, $A$ and $\Delta x$ should be chosen to balance the truncation error and discretization error at the target accuracy $\varepsilon$:
+    \begin{itemize}
+        \item For a \textbf{Gaussian} (smoothness and decay are both super-exponential), balancing both errors naturally leads to $A \sim \sqrt{N}$ and $\Delta x \sim 1/\sqrt{N}$, achieving exponential accuracy in $N$.
+        \item For $f(x) = e^{-2\pi|x-\delta|}$ (exponential decay $O(e^{-\pi A})$ in $x$, but only $O((\Delta x)^2)$ discretization accuracy), balancing $e^{-\pi A} \sim (\Delta x)^2$ requires $A \sim \frac{2}{\pi} \ln(1/\Delta x)$ rather than $A = \sqrt{N}$. This allocates almost all additional samples to refining $\Delta x$, reaching accuracy $\varepsilon$ with significantly fewer samples $N$ than the standard choice.
+    \end{itemize}
+\end{itemize}

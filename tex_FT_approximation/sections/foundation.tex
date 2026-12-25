@@ -1,0 +1,28 @@
+\chapter{Foundations}
+
+\section{Sampling and Reciprocity Relations}
+To approximate the continuous Fourier transform numerically, we discretize both the spatial (or time) domain and the frequency domain. On a finite spatial interval $[-A/2, A/2]$ divided into $N$ equal subintervals (with $N$ even), the spatial grid points are
+\[
+x_n = n\Delta x, \qquad n = -\frac{N}{2}+1, \dots, \frac{N}{2}, \qquad \text{where } \Delta x = \frac{A}{N}.
+\]
+Correspondingly, the frequency grid points are
+\[
+\omega_k = k\Delta\omega, \qquad k = -\frac{N}{2}+1, \dots, \frac{N}{2}, \qquad \text{where } \Delta\omega = \frac{1}{A}.
+\]
+These grid spacings satisfy the fundamental reciprocity relations:
+\[
+\Delta x = \frac{A}{N}, \qquad \Delta\omega = \frac{1}{A}, \qquad \Delta x \, \Delta\omega = \frac{1}{N}.
+\]
+In particular, increasing the interval length $A$ refines the frequency resolution $\Delta\omega$, while increasing $N$ for a fixed $A$ refines the spatial resolution $\Delta x$ and widens the frequency range.
+
+\section{Truncation and Aliasing}
+Two distinct mechanisms introduce error when approximating the Fourier transform with the DFT:
+\begin{itemize}
+    \item \textbf{Truncation:} Replacing the infinite integral $\int_{-\infty}^{\infty}$ by the finite integral $\int_{-A/2}^{A/2}$ assumes that $f(x)$ is negligible for $|x| > A/2$. Any energy of $f$ outside $[-A/2, A/2]$ is lost.
+    \item \textbf{Aliasing:} Sampling $f$ at spacing $\Delta x$ restricts the resolvable frequencies to the Nyquist interval $[-1/(2\Delta x), 1/(2\Delta x)]$. Frequency components of $\hat{f}(\omega)$ outside this range are folded back (aliased) onto lower frequencies within the grid.
+\end{itemize}
+
+\section{The Fast Fourier Transform (FFT)}
+Direct evaluation of the $N$-point DFT from its definition requires $N$ complex multiplications and additions for each of the $N$ output coefficients $F_k$, resulting in $O(N^2)$ arithmetic operations.
+
+The Fast Fourier Transform (FFT) is an algorithm (most commonly the Cooley--Tukey radix-2 algorithm when $N$ is a power of $2$) that computes the exact same DFT coefficients in $O(N \log N)$ operations by exploiting the symmetry and periodicity of the complex exponentials $e^{-i2\pi nk/N}$. This reduction from $O(N^2)$ to $O(N \log N)$ makes large-$N$ Fourier transform approximations computationally feasible.

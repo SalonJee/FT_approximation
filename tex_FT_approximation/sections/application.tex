@@ -1,11 +1,8 @@
+\chapter{Applications}
 
-
-\chapter{Applicatoin}
-\textbf{Application to look for }
 \begin{itemize}
-    \item Image compression : JPEG uses DCT, a type of FFT-type transform. 
-    \item spectral analysis : spectral decomposition in power spectra, of EEG data
-    \item Medical Imaging  : an mri scannar measures data in frequency domain, (an inverse of FFT)
-    \item Astronomy : Radio telescope arrays measure Fourier components of the sky, and images are formed by inverse FFT.
-    
+    \item \textbf{Image Compression:} JPEG image compression uses the Discrete Cosine Transform (DCT), an FFT-type transform, to convert spatial pixel blocks into frequency coefficients so that high-frequency components can be quantized or discarded with minimal perceptual loss.
+    \item \textbf{Spectral Analysis:} In biomedical signal processing, the DFT/FFT is used for spectral decomposition to compute power spectra of electroencephalogram (EEG) data, isolating frequency bands (such as alpha, beta, and delta waves).
+    \item \textbf{Medical Imaging:} An MRI scanner measures raw data directly in the spatial frequency domain ($k$-space), and the spatial anatomical image is reconstructed by applying an inverse FFT.
+    \item \textbf{Astronomy:} Radio telescope arrays (interferometers) measure Fourier components (visibilities) of the sky's brightness distribution, and sky images are formed by applying an inverse FFT.
 \end{itemize}
